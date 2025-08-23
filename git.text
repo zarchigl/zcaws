@@ -2,7 +2,7 @@ $ git config --global user.name "Zar"
 $ git config --global user.email khinzarchi.nwet09@gmail.com
 
 aws cloudformation deploy \
-    --template-file my-template.yaml \
+    --template-file Template.yaml \
     --stack-name MyNewStack
 
 {
