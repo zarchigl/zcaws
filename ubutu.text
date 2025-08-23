@@ -1,0 +1,16 @@
+#Update Ubuntu
+sudo apt update
+
+#Install Node.js.
+sudo apt install nodejs -y
+
+#Install Node.js package
+sudo apt install npm -y
+
+#Install nginx web server
+sudo apt install nginx -y
+
+#Check if nginx is running
+sudo systemctl status nginx
+whereis nginx
+which nginx

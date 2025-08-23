@@ -170,7 +170,40 @@ Resources:
           SubnetId: !Ref PublicSubnet1  # Replace with your subnet ID
       Tags:
         - Key: Name
-          Value: vm001
+          Value: vm002
+
+#Create CloudFront Distribution
+  MyCloudFrontDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Origins:
+          - Id: MyOrigin
+            DomainName: !GetAtt MyEC2Instance.PublicDnsName
+            CustomOriginConfig:
+              HTTPPort: 80
+              HTTPSPort: 443
+              OriginProtocolPolicy: http-only
+        Enabled: true
+        DefaultCacheBehavior:
+          TargetOriginId: MyOrigin
+          ViewerProtocolPolicy: allow-all
+          AllowedMethods:
+            - GET
+            - HEAD
+          CachedMethods:
+            - GET
+            - HEAD
+          ForwardedValues:
+            QueryString: false
+            Cookies:
+              Forward: none
+        ViewerCertificate:
+          CloudFrontDefaultCertificate: true
+        PriceClass: PriceClass_All
+        Tags:
+          - Key: Name
+            Value: CFD001
 
 Outputs:
 
@@ -209,3 +242,11 @@ Outputs:
     Value: !Ref PrivateRouteTable2
     Export:
       Name: !Sub '${AWS::StackName}-PRIVATER2'
+
+  EC2PublicDnsName:
+    Description: Public DNS name of the EC2 instance
+    Value: !GetAtt MyEC2Instance.PublicDnsName
+
+  CloudFrontDomainName:
+    Description: Domain name of the CloudFront distribution
+    Value: !GetAtt MyCloudFrontDistribution.DomainName
