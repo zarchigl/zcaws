@@ -170,7 +170,7 @@ Resources:
           SubnetId: !Ref PublicSubnet1  # Replace with your subnet ID
       Tags:
         - Key: Name
-          Value: vm002
+          Value: vm003
 
 #Create CloudFront Distribution
   MyCloudFrontDistribution:
@@ -204,6 +204,47 @@ Resources:
         Tags:
           - Key: Name
             Value: CFD001
+
+#Cognito User Pool
+  MyCognitoUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: MyUserPool
+      AliasAttributes:
+        - email
+      AutoVerifiedAttributes:
+        - email
+      Schema:
+        - Name: email
+          Required: true
+          Mutable: true
+        - Name: name
+          Required: true
+          Mutable: true
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireUppercase: true
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+      MfaConfiguration: OFF
+
+#Cognito User Pool Client
+  MyCognitoUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: MyUserPoolClient
+      UserPoolId: !Ref MyCognitoUserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ADMIN_NO_SRP_AUTH
+      AllowedOAuthFlows:
+        - code
+      AllowedOAuthScopes:
+        - email
+        - openid
+      AllowedOAuthFlowsUserPoolClient: true
 
 Outputs:
 
@@ -250,3 +291,11 @@ Outputs:
   CloudFrontDomainName:
     Description: Domain name of the CloudFront distribution
     Value: !GetAtt MyCloudFrontDistribution.DomainName
+
+  CognitoUserPoolId:
+    Description: ID of the Cognito User Pool
+    Value: !Ref MyCognitoUserPool
+
+  CognitoUserPoolClientId:
+    Description: ID of the Cognito User Pool Client
+    Value: !Ref MyCognitoUserPoolClient
