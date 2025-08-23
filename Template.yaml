@@ -228,7 +228,6 @@ Resources:
           RequireLowercase: true
           RequireNumbers: true
           RequireSymbols: true
-      MfaConfiguration: OFF
 
 #Cognito User Pool Client
   MyCognitoUserPoolClient:
@@ -245,6 +244,10 @@ Resources:
         - email
         - openid
       AllowedOAuthFlowsUserPoolClient: true
+      callbackURLs:
+        - !Sub "https://${MyCloudFrontDistribution.DomainName}/callback"  # Replace with your actual callback URL
+      logoutURLs:
+        - !Sub "https://${MyCloudFrontDistribution.DomainName}/signout"  # Replace with your actual logout URL
 
 Outputs:
 

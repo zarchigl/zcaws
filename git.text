@@ -1,7 +1,9 @@
 $ git config --global user.name "Zar"
 $ git config --global user.email khinzarchi.nwet09@gmail.com
 
-
+aws cloudformation deploy \
+    --template-file my-template.yaml \
+    --stack-name MyNewStack
 
 {
 	"Version": "2012-10-17",
