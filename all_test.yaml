@@ -170,7 +170,7 @@ Resources:
           SubnetId: !Ref PublicSubnet1  # Replace with your subnet ID
       Tags:
         - Key: Name
-          Value: vm004
+          Value: vm002
 
 Outputs:
 
