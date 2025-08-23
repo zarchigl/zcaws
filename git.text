@@ -1,2 +1,25 @@
 $ git config --global user.name "Zar"
 $ git config --global user.email khinzarchi.nwet09@gmail.com
+
+
+
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Effect": "Allow",
+			"Principal": {
+				"Service": "cloudformation.amazonaws.com"
+			},
+			"Action": "sts:AssumeRole",
+			"Condition": {
+				"StringEquals": {
+					"aws:SourceAccount": "697624189030"
+				},
+				"StringLike": {
+					"aws:SourceArn": "arn:aws:cloudformation:*:697624189030:stackset/AWS-QuickSetup-*"
+				}
+			}
+		}
+	]
+}
