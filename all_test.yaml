@@ -136,6 +136,42 @@ Resources:
       SubnetId: !Ref PrivateSubnet2
       RouteTableId: !Ref PrivateRouteTable2
 
+  #Security Groups
+  MySecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Allow SSH and HTTP access
+      VpcId: !Ref VPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: SG001
+
+#EC2 Instances
+  MyEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t3.micro
+      ImageId: ami-020cba7c55df1f615  # Example AMI ID, replace with a valid one
+      KeyName: zckp02  # Replace with your key pair name
+      NetworkInterfaces:
+        - AssociatePublicIpAddress: true
+          DeviceIndex: 0
+          GroupSet:
+            - !GetAtt MySecurityGroup.GroupId  # Replace with your security group ID
+          SubnetId: !Ref PublicSubnet1  # Replace with your subnet ID
+      Tags:
+        - Key: Name
+          Value: vm004
+
 Outputs:
 
   VPC:
@@ -173,39 +209,3 @@ Outputs:
     Value: !Ref PrivateRouteTable2
     Export:
       Name: !Sub '${AWS::StackName}-PRIVATER2'
-
-#Security Groups
-  MySecurityGroup:
-    Type: AWS::EC2::SecurityGroup
-    Properties:
-      GroupDescription: Allow SSH and HTTP access
-      VpcId: !Ref VPC
-      SecurityGroupIngress:
-        - IpProtocol: tcp
-          FromPort: 22
-          ToPort: 22
-          CidrIp: 0.0.0.0/0
-        - IpProtocol: tcp
-          FromPort: 80
-          ToPort: 80
-          CidrIp: 0.0.0.0/0
-      Tags:
-        - Key: Name
-          Value: SG001
-
-#EC2 Instances
-  MyEC2Instance:
-    Type: AWS::EC2::Instance
-    Properties:
-      InstanceType: t3.micro
-      ImageId: ami-0c9fb5d338f1eec43  # Example AMI ID, replace with a valid one
-      KeyName: zckp02  # Replace with your key pair name
-      NetworkInterfaces:
-        - AssociatePublicIpAddress: true
-          DeviceIndex: 0
-          GroupSet:
-            - !GetAtt MySecurityGroup.GroupId  # Replace with your security group ID
-          SubnetId: !Ref PublicSubnet1  # Replace with your subnet ID
-      Tags:
-        - Key: Name
-          Value: vm004
